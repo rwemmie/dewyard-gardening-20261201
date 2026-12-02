@@ -1,8 +1,12 @@
 # Dewyard
 
-A cozy HTML5 gardening game for the make.fun "Make the best gardening game" bounty.
+[![make.fun · best-gardening-game-20261201-2200](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+[![rank](https://make.fun/badge/best-gardening-game-20261201-2200/rwemmie/dewyard-gardening-20261201/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+[![reward](https://make.fun/badge/best-gardening-game-20261201-2200/rwemmie/dewyard-gardening-20261201/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
 
-Plant Sproutbean, Sunberry, Duskroot and Mistmint across a terrace of beds. Water each day, harvest when ripe, and watch the season calendar for crop bonuses.
+A cozy HTML5 terrace garden for [make.fun's Make the best gardening game bounty](https://make.fun/bounty/best-gardening-game-20261201-2200).
+
+Plant Sproutbean, Sunberry, Duskroot and Mistmint, water each day, harvest when ripe, and watch the season calendar for crop bonuses.
 
 ## Play
 
@@ -12,7 +16,7 @@ node serve.ts
 
 Open http://localhost:8080
 
-Controls: 1 seed bag, 2 watering can, 3 harvest, click beds, B buy seed, N next day, Enter to start.
+Controls: `1` seed bag, `2` watering can, `3` harvest, click beds, `B` buy seed, `N` next day, Enter to start.
 
 ## Hand-in
 
