@@ -31,6 +31,8 @@ function fillDemoGarden(world) {
     plot.watered = p.watered;
     plot.wilt = 0;
   }
+  // wilt demo on one dry bed
+  world.plotAt(4, 0).wilt = 1;
   s.inventory.sproutbean = 5;
   s.inventory.sunberry = 3;
   s.inventory.duskroot = 4;

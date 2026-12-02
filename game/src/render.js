@@ -35,52 +35,100 @@ function drawCrop(ctx, plot, cx, cy) {
   if (!crop) return;
   const stage = Math.min(plot.stage, crop.stages - 1);
   const color = crop.colors[stage];
-  const h = 12 + stage * 10;
-  ctx.fillStyle = color;
+  const h = 14 + stage * 11;
+  // soil mound
+  ctx.fillStyle = plot.watered ? '#2c1c12' : '#4a3220';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 24, 22, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
   if (crop.kind === 'roots') {
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + 12, 10 + stage * 2, 8 + stage, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#4a7a3a';
-    ctx.fillRect(cx - 2, cy - h + 10, 4, h - 6);
-  } else if (crop.kind === 'fruit') {
-    ctx.fillStyle = '#4f7a32';
-    ctx.fillRect(cx - 3, cy - h + 8, 6, h);
+    ctx.fillStyle = '#3f6a32';
+    ctx.fillRect(cx - 2, cy - h + 18, 4, h - 10);
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(cx - 8, cy - h + 16, 5 + stage, 0, Math.PI * 2);
-    ctx.arc(cx + 8, cy - h + 18, 4 + stage * 0.8, 0, Math.PI * 2);
+    ctx.moveTo(cx, cy + 18);
+    ctx.lineTo(cx - 10 - stage, cy + 6);
+    ctx.lineTo(cx + 10 + stage, cy + 6);
+    ctx.closePath();
+    ctx.fill();
+    if (stage >= 2) {
+      ctx.fillStyle = '#c48a48';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 14, 9 + stage, 6 + stage * 0.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (crop.kind === 'fruit') {
+    ctx.fillStyle = '#3f6a2e';
+    ctx.fillRect(cx - 3, cy - h + 10, 6, h);
+    ctx.strokeStyle = '#2f5222';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h + 22);
+    ctx.quadraticCurveTo(cx - 16, cy - h + 10, cx - 18, cy - h + 28);
+    ctx.moveTo(cx, cy - h + 26);
+    ctx.quadraticCurveTo(cx + 16, cy - h + 12, cx + 18, cy - h + 30);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx - 14, cy - h + 30, 5 + stage * 0.7, 0, Math.PI * 2);
+    ctx.arc(cx + 14, cy - h + 32, 4 + stage * 0.7, 0, Math.PI * 2);
+    if (stage >= 3) ctx.arc(cx, cy - h + 18, 5 + stage * 0.5, 0, Math.PI * 2);
     ctx.fill();
   } else if (crop.kind === 'herbs') {
     for (let i = 0; i < 3 + stage; i += 1) {
+      const ox = (i - (2 + stage) / 2) * 7;
       ctx.beginPath();
-      ctx.moveTo(cx, cy + 10);
-      ctx.quadraticCurveTo(cx + (i - 1) * 10, cy - h + 20, cx + (i - 1) * 6, cy - h + 4);
+      ctx.moveTo(cx + ox * 0.2, cy + 16);
+      ctx.quadraticCurveTo(cx + ox, cy - h + 24, cx + ox * 0.6, cy - h + 2);
       ctx.strokeStyle = color;
       ctx.lineWidth = 3;
       ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(cx + ox * 0.6, cy - h + 2, 5, 3, ox * 0.1, 0, Math.PI * 2);
+      ctx.fill();
     }
   } else {
-    ctx.fillStyle = '#4a6f2e';
-    ctx.fillRect(cx - 2, cy - h + 10, 4, h);
+    ctx.fillStyle = '#3f6a2e';
+    ctx.fillRect(cx - 2, cy - h + 12, 4, h);
     ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy - h + 14, 10 + stage * 2, 7 + stage, 0, 0, Math.PI * 2);
-    ctx.fill();
+    for (let i = 0; i < 3; i += 1) {
+      const oy = -h + 18 + i * 6;
+      ctx.beginPath();
+      ctx.ellipse(cx - 8, cy + oy, 8 + stage, 5, -0.4, 0, Math.PI * 2);
+      ctx.ellipse(cx + 8, cy + oy, 8 + stage, 5, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (stage >= 2) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - h + 10, 9 + stage, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   if (plot.watered) {
     ctx.fillStyle = COLORS.waterSoft;
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + 22, 18, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.globalAlpha = 0.65;
+    for (let d = 0; d < 4; d += 1) {
+      ctx.beginPath();
+      ctx.arc(cx - 10 + d * 7, cy + 18, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.globalAlpha = 1;
   }
   if (plot.stage >= crop.stages - 1) {
     ctx.fillStyle = COLORS.accent;
     ctx.beginPath();
-    ctx.arc(cx + 16, cy - h + 8, 4, 0, Math.PI * 2);
+    ctx.arc(cx + 18, cy - h + 6, 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#fff6d0';
+    ctx.beginPath();
+    ctx.arc(cx + 18, cy - h + 6, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (plot.wilt > 0 && !plot.watered) {
+    ctx.fillStyle = COLORS.danger;
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillText('!', cx + 16, cy - 4);
   }
 }
 
@@ -156,7 +204,7 @@ function drawInventory(ctx, world) {
   for (const id of SEED_ORDER) {
     const crop = CROPS[id];
     const selected = s.selectedSeed === id && s.selectedTool === 'seed';
-    roundRect(ctx, x, 478, 96, 36, 8);
+    roundRect(ctx, x, 478, 100, 36, 8);
     ctx.fillStyle = selected ? 'rgba(240,193,75,0.28)' : 'rgba(255,255,255,0.06)';
     ctx.fill();
     ctx.fillStyle = crop.colors[crop.colors.length - 1];
@@ -165,26 +213,26 @@ function drawInventory(ctx, world) {
     ctx.fill();
     ctx.fillStyle = COLORS.ink;
     ctx.font = '13px system-ui, sans-serif';
-    ctx.fillText(crop.name.slice(0, 8), x + 30, 493);
+    ctx.fillText(crop.name, x + 28, 493);
     ctx.fillStyle = COLORS.muted;
     ctx.fillText('x' + (s.inventory[id] || 0), x + 30, 508);
-    x += 104;
+    x += 108;
   }
   x = 100;
   for (const id of SEED_ORDER) {
     const crop = CROPS[id];
     const count = s.inventory.harvest[id] || 0;
-    roundRect(ctx, x, 528, 96, 36, 8);
+    roundRect(ctx, x, 528, 100, 36, 8);
     ctx.fillStyle = 'rgba(255,255,255,0.05)';
     ctx.fill();
     ctx.fillStyle = crop.colors[Math.min(2, crop.colors.length - 1)];
     ctx.fillRect(x + 10, 538, 14, 14);
     ctx.fillStyle = COLORS.ink;
     ctx.font = '13px system-ui, sans-serif';
-    ctx.fillText(crop.name.slice(0, 8), x + 30, 544);
+    ctx.fillText(crop.name, x + 28, 544);
     ctx.fillStyle = COLORS.muted;
     ctx.fillText('x' + count, x + 30, 558);
-    x += 104;
+    x += 108;
   }
 }
 
@@ -232,6 +280,9 @@ function drawTools(ctx, world) {
   if (s.wateringCanHeld || s.selectedTool === 'water') {
     drawWateringCan(ctx, 880, 300, true);
   }
+  ctx.fillStyle = COLORS.muted;
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.fillText('B buys the selected seed · N ends the day', 718, 348);
 }
 
 function drawStatus(ctx, world) {
@@ -271,11 +322,21 @@ export function drawFrame(ctx, world, screen, hover, cursor) {
   const s = world.state;
   const dayFrac = s.dayTimer / 18;
   drawSky(ctx, s.seasonIndex, dayFrac);
-  // terrace ledge
-  ctx.fillStyle = '#4a5d3a';
+  // stone path and terrace ledge
+  ctx.fillStyle = '#5a6e48';
   ctx.fillRect(40, 140, 640, 310);
-  ctx.fillStyle = '#2f3f28';
-  ctx.fillRect(40, 430, 640, 24);
+  for (let i = 0; i < 8; i += 1) {
+    ctx.fillStyle = i % 2 === 0 ? '#6a7f55' : '#536848';
+    ctx.fillRect(48 + i * 78, 432, 70, 18);
+  }
+  ctx.fillStyle = '#3a4a32';
+  ctx.fillRect(40, 450, 640, 14);
+  // fence posts
+  for (let i = 0; i < 9; i += 1) {
+    const fx = 50 + i * 78;
+    ctx.fillStyle = '#6e5238';
+    ctx.fillRect(fx, 128, 8, 20);
+  }
 
   drawBeds(ctx, world, hover);
   drawStatus(ctx, world);
@@ -321,8 +382,8 @@ export function drawFrame(ctx, world, screen, hover, cursor) {
 export function hitSeedChip(x, y) {
   let sx = 100;
   for (let i = 0; i < SEED_ORDER.length; i += 1) {
-    if (x >= sx && x <= sx + 96 && y >= 478 && y <= 514) return SEED_ORDER[i];
-    sx += 104;
+    if (x >= sx && x <= sx + 100 && y >= 478 && y <= 514) return SEED_ORDER[i];
+    sx += 108;
   }
   return null;
 }
